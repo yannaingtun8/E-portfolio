@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Developer e-portfolio of Yan Naing Tun, Computer Science Student & Web Developer based in Kuala Lumpur, Malaysia.">
+  <title>Yan Naing Tun | Web Developer Portfolio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root, [data-bs-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-glass: rgba(30, 41, 59, 0.75);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.18);
+      --shadow: rgba(2, 6, 23, 0.5);
+    }
+    [data-bs-theme="light"] {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-glass: rgba(255, 255, 255, 0.85);
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --text: #0f172a;
+      --muted: #475569;
+      --border: rgba(15, 23, 42, 0.12);
+      --shadow: rgba(15, 23, 42, 0.12);
+    }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      transition: background .3s ease, color .3s ease;
+    }
+    .text-muted-custom { color: var(--muted) !important; }
+    .accent { color: var(--accent); }
+
+    /* Navbar */
+    .navbar {
+      background: var(--surface-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .navbar-brand { color: var(--text) !important; font-weight: 700; letter-spacing: .3px; }
+    .navbar-brand span { color: var(--accent); }
+    .nav-link { color: var(--muted) !important; font-weight: 500; transition: color .2s; }
+    .nav-link:hover, .nav-link.active { color: var(--accent) !important; }
+    .navbar-toggler { border-color: var(--border); }
+    .navbar-toggler-icon { filter: var(--toggler-filter, none); }
+    [data-bs-theme="light"] .navbar-toggler-icon { filter: invert(1); }
+    .theme-btn {
+      border: 1px solid var(--accent); color: var(--accent); background: transparent;
+      border-radius: 999px; padding: .35rem .9rem; font-size: .85rem; font-weight: 600;
+      transition: all .2s;
+    }
+    .theme-btn:hover { background: var(--accent); color: #0f172a; }
+
+    /* Buttons */
+    .btn-accent { background: var(--accent); color: #0f172a; border: 1px solid var(--accent); font-weight: 600; }
+    .btn-accent:hover { background: transparent; color: var(--accent); }
+    .btn-outline-accent { color: var(--accent); border: 1px solid var(--accent); font-weight: 600; background: transparent; }
+    .btn-outline-accent:hover { background: var(--accent); color: #0f172a; }
+
+    /* Hero */
+    .hero { padding: 9rem 0 5rem; position: relative; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; top: -120px; right: -120px; width: 420px; height: 420px;
+      background: radial-gradient(circle, var(--accent-soft), transparent 70%); pointer-events: none;
+    }
+    .location-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: var(--accent-soft); color: var(--accent);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: .4rem 1rem; font-size: .85rem; font-weight: 600;
+    }
+    .hero h1 { font-weight: 800; font-size: clamp(2rem, 5vw, 3.4rem); }
+    .hero .subtitle { font-size: clamp(1.1rem, 2.5vw, 1.5rem); color: var(--accent); font-weight: 600; }
+    .social-link {
+      width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 50%; border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); transition: all .25s;
+    }
+    .social-link:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-3px); }
+    .social-link svg { width: 20px; height: 20px; fill: currentColor; }
+
+    .avatar-frame {
+      width: 260px; height: 260px; max-width: 100%; border-radius: 50%; padding: 6px;
+      border: 3px solid var(--accent);
+      box-shadow: 0 0 25px rgba(56, 189, 248, .55), 0 0 70px rgba(56, 189, 248, .25);
+      background: var(--surface); animation: glow 3.5s ease-in-out infinite alternate;
+    }
+    .avatar-frame img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+    @keyframes glow {
+      from { box-shadow: 0 0 18px rgba(56, 189, 248, .4), 0 0 50px rgba(56, 189, 248, .15); }
+      to   { box-shadow: 0 0 30px rgba(56, 189, 248, .7), 0 0 90px rgba(56, 189, 248, .3); }
+    }
+
+    /* Sections */
+    section { padding: 5rem 0; }
+    .section-title { font-weight: 800; font-size: clamp(1.6rem, 3.5vw, 2.2rem); margin-bottom: .5rem; }
+    .section-title::after {
+      content: ""; display: block; width: 60px; height: 4px; border-radius: 4px;
+      background: var(--accent); margin-top: .6rem;
+    }
+    .section-sub { color: var(--muted); margin-bottom: 2.5rem; }
+
+    /* Cards */
+    .card-glass {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 1rem;
+      color: var(--text); transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    }
+    .card-glass:hover {
+      transform: translateY(-8px); border-color: var(--accent);
+      box-shadow: 0 18px 40px var(--shadow), 0 0 0 1px var(--accent-soft);
+    }
+    .card-glass .card-title { color: var(--text); font-weight: 700; }
+    .icon-box {
+      width: 52px; height: 52px; border-radius: 14px; background: var(--accent-soft);
+      color: var(--accent); display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1rem; margin-bottom: 1rem; font-family: "Courier New", monospace;
+    }
+    .list-clean { list-style: none; padding: 0; margin: 0; }
+    .list-clean li { padding: .45rem 0 .45rem 1.5rem; position: relative; color: var(--muted); }
+    .list-clean li::before { content: "▹"; position: absolute; left: 0; color: var(--accent); }
+    .label { color: var(--accent); font-size: .78rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+    .tech-badge {
+      background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border);
+      font-weight: 600; padding: .4em .75em; border-radius: 999px; font-size: .75rem;
+    }
+
+    /* Contact */
+    .contact-item { display: flex; gap: 1rem; align-items: flex-start; padding: .85rem 0; border-bottom: 1px dashed var(--border); }
+    .contact-item:last-child { border-bottom: none; }
+    .contact-item .k { color: var(--accent); font-weight: 700; min-width: 110px; font-size: .9rem; }
+    .contact-item a { color: var(--text); text-decoration: none; word-break: break-all; }
+    .contact-item a:hover { color: var(--accent); }
+    .form-control, .form-control:focus {
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+    }
+    .form-control:focus { border-color: var(--accent); box-shadow: 0 0 0 .2rem var(--accent-soft); }
+    .form-control::placeholder { color: var(--muted); opacity: .7; }
+    .form-label { font-weight: 600; font-size: .9rem; }
+    #formStatus { display: none; border-radius: .6rem; padding: .75rem 1rem; font-weight: 600; font-size: .92rem; }
+    #formStatus.ok  { display: block; background: rgba(34, 197, 94, .15); color: #22c55e; border: 1px solid #22c55e; }
+    #formStatus.err { display: block; background: rgba(239, 68, 68, .15); color: #ef4444; border: 1px solid #ef4444; }
+
+    /* Modal */
+    .modal-content { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 1rem; }
+    .modal-header, .modal-footer { border-color: var(--border); }
+    [data-bs-theme="dark"] .btn-close { filter: invert(1) grayscale(100%) brightness(200%); }
+    .preview-box { background: var(--bg); border: 1px dashed var(--border); border-radius: .8rem; padding: 1.25rem; }
+    .strength-bar { height: 8px; border-radius: 8px; background: var(--border); overflow: hidden; }
+    .strength-bar > div { height: 100%; width: 0; transition: width .3s, background .3s; }
+    .rule { color: var(--muted); font-size: .88rem; transition: color .2s; }
+    .rule.pass { color: #22c55e; }
+    .rule.pass::before { content: "✓ "; }
+    .rule:not(.pass)::before { content: "○ "; }
+    .mini-cell { background: var(--accent-soft); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: .6rem; padding: .9rem; height: 100%; }
+
+    footer { border-top: 1px solid var(--border); padding: 2rem 0; background: var(--surface-glass); }
+    ::selection { background: var(--accent); color: #0f172a; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#home">Yan Naing <span>Tun</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+            <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle light and dark mode">☀ Light Mode</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="home">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-md-8 order-2 order-md-1">
+          <span class="location-badge mb-3">📍 Kuala Lumpur, Malaysia</span>
+          <h1 class="mt-3">Hi, I’m <span class="accent">Yan Naing Tun</span></h1>
+          <p class="subtitle mb-3">Computer Science Student &amp; Web Developer</p>
+          <p class="text-muted-custom fs-5 mb-4" style="max-width: 640px;">
+            UCSI University Trust Scholarship recipient and Bachelor of Computer Science (Hons) student (CGPA: 3.51/4.00). Focused on building clean, responsive, and user-friendly web interfaces using HTML5, CSS3, JavaScript, and Bootstrap 5.
+          </p>
+          <div class="d-flex flex-wrap gap-3 mb-4">
+            <a href="#projects" class="btn btn-accent btn-lg px-4">View My Work</a>
+            <a href="#contact" class="btn btn-outline-accent btn-lg px-4">Contact Me</a>
+          </div>
+          <div class="d-flex gap-3">
+            <a class="social-link" href="https://github.com/yannaingtun8" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            </a>
+            <a class="social-link" href="https://www.linkedin.com/in/yan-naing-tun-a277383b4" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+            </a>
+            <a class="social-link" href="mailto:yannaingtunaa0@gmail.com" aria-label="Email">
+              <svg viewBox="0 0 24 24"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13zm2.2.5L12 11.9 19.8 6H4.2zM20 7.9l-7.4 5.6a1 1 0 0 1-1.2 0L4 7.9V18h16V7.9z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="col-md-4 order-1 order-md-2 d-flex justify-content-center">
+          <!-- Profile photo is embedded below. To change it, replace the src with your image file, e.g. src="profile.jpg" -->
+          <div class="avatar-frame">
+            <img src="IMG_1697.JPG" alt="yannaingtunimg" >
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About &amp; Education</h2>
+      <p class="section-sub">A little about my academic background and what I bring to the table.</p>
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="card card-glass h-100">
+            <div class="card-body p-4">
+              <div class="icon-box">EDU</div>
+              <h3 class="card-title h4 mb-4">Education &amp; Honors</h3>
+              <div class="mb-3"><div class="label">University</div><div>UCSI University, Kuala Lumpur, Malaysia</div></div>
+              <div class="mb-3"><div class="label">Degree</div><div>Bachelor of Computer Science (Hons)</div></div>
+              <div><div class="label">Recognition</div><div>UCSI University Trust Scholarship Recipient | CGPA: 3.51 / 4.00</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card card-glass h-100">
+            <div class="card-body p-4">
+              <div class="icon-box">LNG</div>
+              <h3 class="card-title h4 mb-4">Spoken Languages &amp; Focus</h3>
+              <div class="label mb-1">Spoken Languages</div>
+              <div class="d-flex flex-wrap gap-2 mb-4">
+                <span class="tech-badge">English (Fluent)</span>
+                <span class="tech-badge">Burmese (Native)</span>
+                <span class="tech-badge">Bahasa Melayu (Basic)</span>
+              </div>
+              <div class="label mb-1">Core Strengths</div>
+              <ul class="list-clean">
+                <li>Responsive UI Design</li>
+                <li>Clean Semantic Markup</li>
+                <li>Interactive DOM Scripting</li>
+                <li>Cross-Browser QA Testing</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title">Core Web Skills</h2>
+      <p class="section-sub">The technologies I use to build for the web.</p>
+      <div class="row g-4">
+        <div class="col-sm-6 col-lg-3">
+          <div class="card card-glass h-100"><div class="card-body p-4">
+            <div class="icon-box">&lt;/&gt;</div>
+            <h3 class="card-title h5">HTML5</h3>
+            <p class="text-muted-custom mb-0">Semantic page structure, accessible forms, SEO-friendly markup, and clean document architecture.</p>
+          </div></div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="card card-glass h-100"><div class="card-body p-4">
+            <div class="icon-box">{ }</div>
+            <h3 class="card-title h5">CSS3</h3>
+            <p class="text-muted-custom mb-0">Custom styling, CSS Box Model, Flexbox &amp; Grid layouts, animations, and mobile-first media queries.</p>
+          </div></div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="card card-glass h-100"><div class="card-body p-4">
+            <div class="icon-box">JS</div>
+            <h3 class="card-title h5">JavaScript</h3>
+            <p class="text-muted-custom mb-0">Interactive DOM manipulation, event handling, client-side form validation, and dynamic UI state updates.</p>
+          </div></div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="card card-glass h-100"><div class="card-body p-4">
+            <div class="icon-box">B5</div>
+            <h3 class="card-title h5">Bootstrap 5</h3>
+            <p class="text-muted-custom mb-0">Responsive 12-column grid system, utility classes, reusable UI components (cards, navbars, modals), and rapid prototyping.</p>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title">Projects</h2>
+      <p class="section-sub">Selected work with a live interactive preview for each.</p>
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="card card-glass h-100"><div class="card-body p-4 d-flex flex-column">
+            <h3 class="card-title h5">Personal Developer Portfolio Website</h3>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="tech-badge">HTML5</span><span class="tech-badge">CSS3</span><span class="tech-badge">JavaScript</span><span class="tech-badge">Bootstrap 5</span>
+            </div>
+            <p class="text-muted-custom">Designed and built a responsive personal e-portfolio featuring dark/light theme switching, structured project showcases, and interactive contact validation.</p>
+            <button class="btn btn-outline-accent mt-auto" data-bs-toggle="modal" data-bs-target="#modalPortfolio">Live Preview</button>
+          </div></div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card card-glass h-100"><div class="card-body p-4 d-flex flex-column">
+            <h3 class="card-title h5">Interactive Password &amp; Form Validator App</h3>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="tech-badge">HTML5</span><span class="tech-badge">CSS3</span><span class="tech-badge">JavaScript</span><span class="tech-badge">Bootstrap 5</span>
+            </div>
+            <p class="text-muted-custom">Built a real-time client-side input validation card with dynamic DOM feedback states, responsive Bootstrap layout, and accessible error alerts.</p>
+            <button class="btn btn-outline-accent mt-auto" data-bs-toggle="modal" data-bs-target="#modalValidator">Live Preview</button>
+          </div></div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card card-glass h-100"><div class="card-body p-4 d-flex flex-column">
+            <h3 class="card-title h5">Responsive Service &amp; Skill Showcase Grid</h3>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="tech-badge">HTML5</span><span class="tech-badge">CSS3</span><span class="tech-badge">Bootstrap 5</span>
+            </div>
+            <p class="text-muted-custom">Created a mobile-first multi-column web layout utilizing Bootstrap's 12-column grid, custom CSS accent borders, and clean typography.</p>
+            <button class="btn btn-outline-accent mt-auto" data-bs-toggle="modal" data-bs-target="#modalGrid">Live Preview</button>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Contact</h2>
+      <p class="section-sub">Have a project or opportunity in mind? Let’s talk.</p>
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <div class="card card-glass h-100"><div class="card-body p-4">
+            <h3 class="card-title h5 mb-3">Get in Touch</h3>
+            <div class="contact-item"><span class="k">Email</span><a href="mailto:yannaingtunaa0@gmail.com">yannaingtunaa0@gmail.com</a></div>
+            <div class="contact-item"><span class="k">Phone / WhatsApp</span><a href="tel:+60134085966">+60134085966</a></div>
+            <div class="contact-item"><span class="k">Location</span><span>Kuala Lumpur, Malaysia</span></div>
+            <div class="contact-item"><span class="k">GitHub</span><a href="https://github.com/yannaingtun8" target="_blank" rel="noopener">github.com/yannaingtun8</a></div>
+            <div class="contact-item"><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/yan-naing-tun-a277383b4" target="_blank" rel="noopener">linkedin.com/in/yan-naing-tun-a277383b4</a></div>
+          </div></div>
+        </div>
+        <div class="col-lg-7">
+          <div class="card card-glass h-100"><div class="card-body p-4">
+            <h3 class="card-title h5 mb-3">Send a Message</h3>
+            <form id="contactForm" novalidate>
+              <div class="mb-3">
+                <label for="cName" class="form-label">Name</label>
+                <input type="text" class="form-control" id="cName" placeholder="Your name">
+              </div>
+              <div class="mb-3">
+                <label for="cEmail" class="form-label">Email</label>
+                <input type="email" class="form-control" id="cEmail" placeholder="you@example.com">
+              </div>
+              <div class="mb-3">
+                <label for="cMessage" class="form-label">Message</label>
+                <textarea class="form-control" id="cMessage" rows="5" placeholder="Write your message here..."></textarea>
+              </div>
+              <div id="formStatus" role="alert" aria-live="polite" class="mb-3"></div>
+              <button type="submit" class="btn btn-accent px-4">Send Message</button>
+            </form>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container text-center text-muted-custom">
+      Yan Naing Tun • Crafted with HTML5, CSS3, JavaScript &amp; Bootstrap 5
+    </div>
+  </footer>
+
+  <!-- MODAL 1: Portfolio preview -->
+  <div class="modal fade" id="modalPortfolio" tabindex="-1" aria-labelledby="mpLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title" id="mpLabel">Personal Developer Portfolio Website</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body">
+          <p class="text-muted-custom">Try the theme switcher below. It works the same way as the toggle in this site's navbar.</p>
+          <div class="preview-box" id="miniPortfolio" style="transition: all .3s;">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <strong>Yan Naing Tun</strong>
+              <button class="btn btn-sm btn-outline-accent" id="miniToggle" type="button">Toggle Theme</button>
+            </div>
+            <h4 class="mb-1">Hi, I’m <span class="accent">Yan Naing Tun</span></h4>
+            <p class="mb-3" style="opacity:.8">Computer Science Student &amp; Web Developer</p>
+            <div class="row g-2">
+              <div class="col-4"><div class="mini-cell text-center">About</div></div>
+              <div class="col-4"><div class="mini-cell text-center">Skills</div></div>
+              <div class="col-4"><div class="mini-cell text-center">Projects</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Validator -->
+  <div class="modal fade" id="modalValidator" tabindex="-1" aria-labelledby="mvLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title" id="mvLabel">Password &amp; Form Validator</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body">
+          <div class="preview-box">
+            <label for="vEmail" class="form-label">Email</label>
+            <input type="email" id="vEmail" class="form-control mb-1" placeholder="you@example.com">
+            <div id="vEmailMsg" class="small mb-3" style="min-height:1.2em"></div>
+
+            <label for="vPass" class="form-label">Password</label>
+            <input type="password" id="vPass" class="form-control mb-2" placeholder="Type a password">
+            <div class="strength-bar mb-3"><div id="vBar"></div></div>
+
+            <div class="rule" id="r1">At least 8 characters</div>
+            <div class="rule" id="r2">One uppercase letter</div>
+            <div class="rule" id="r3">One lowercase letter</div>
+            <div class="rule" id="r4">One number</div>
+            <div class="rule mb-3" id="r5">One special character</div>
+
+            <div id="vResult" class="alert d-none mb-0" role="alert"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Grid -->
+  <div class="modal fade" id="modalGrid" tabindex="-1" aria-labelledby="mgLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title" id="mgLabel">Responsive Service &amp; Skill Showcase Grid</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body">
+          <p class="text-muted-custom">Resize your browser window to see the 12-column grid reflow from four columns to two to one.</p>
+          <div class="preview-box">
+            <div class="row g-3">
+              <div class="col-12 col-sm-6 col-lg-3"><div class="mini-cell"><strong>Responsive Layouts</strong><div class="small text-muted-custom">Mobile-first grids</div></div></div>
+              <div class="col-12 col-sm-6 col-lg-3"><div class="mini-cell"><strong>Semantic Markup</strong><div class="small text-muted-custom">Clean, accessible HTML</div></div></div>
+              <div class="col-12 col-sm-6 col-lg-3"><div class="mini-cell"><strong>Interactive UI</strong><div class="small text-muted-custom">Dynamic DOM updates</div></div></div>
+              <div class="col-12 col-sm-6 col-lg-3"><div class="mini-cell"><strong>Reusable Components</strong><div class="small text-muted-custom">Cards, navbars, modals</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      var root = document.documentElement;
+
+      /* ---------- Theme toggle ---------- */
+      var toggleBtn = document.getElementById('themeToggle');
+      function applyTheme(theme) {
+        root.setAttribute('data-bs-theme', theme);
+        toggleBtn.textContent = theme === 'dark' ? '☀ Light Mode' : '🌙 Dark Mode';
+      }
+      var saved = null;
+      try { saved = localStorage.getItem('portfolio-theme'); } catch (e) {}
+      applyTheme(saved === 'light' ? 'light' : 'dark');
+      toggleBtn.addEventListener('click', function () {
+        var next = root.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        try { localStorage.setItem('portfolio-theme', next); } catch (e) {}
+      });
+
+      /* ---------- Active nav link on scroll ---------- */
+      var links = document.querySelectorAll('.nav-link');
+      var sections = ['about', 'skills', 'projects', 'contact'].map(function (id) { return document.getElementById(id); });
+      window.addEventListener('scroll', function () {
+        var pos = window.scrollY + 120;
+        sections.forEach(function (sec, i) {
+          if (sec.offsetTop <= pos && sec.offsetTop + sec.offsetHeight > pos) {
+            links.forEach(function (l) { l.classList.remove('active'); });
+            links[i].classList.add('active');
+          }
+        });
+      });
+
+      /* ---------- Collapse mobile menu after click ---------- */
+      var menu = document.getElementById('navMenu');
+      links.forEach(function (l) {
+        l.addEventListener('click', function () {
+          if (menu.classList.contains('show')) { bootstrap.Collapse.getOrCreateInstance(menu).hide(); }
+        });
+      });
+
+      /* ---------- Contact form validation ---------- */
+      var form = document.getElementById('contactForm');
+      var status = document.getElementById('formStatus');
+      var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      function show(type, msg) { status.className = type; status.textContent = msg; }
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('cName').value.trim();
+        var email = document.getElementById('cEmail').value.trim();
+        var msg = document.getElementById('cMessage').value.trim();
+        if (!name) { show('err', '✗ Please enter your name.'); return; }
+        if (!emailRe.test(email)) { show('err', '✗ Please enter a valid email address.'); return; }
+        if (msg.length < 10) { show('err', '✗ Your message should be at least 10 characters long.'); return; }
+        show('ok', '✓ Thank you, ' + name + '! Your message has been sent successfully.');
+        form.reset();
+      });
+
+      /* ---------- Modal 1: mini portfolio theme toggle ---------- */
+      var mini = document.getElementById('miniPortfolio');
+      var miniDark = true;
+      function paintMini() {
+        mini.style.background = miniDark ? '#0f172a' : '#f1f5f9';
+        mini.style.color = miniDark ? '#e2e8f0' : '#0f172a';
+      }
+      paintMini();
+      document.getElementById('miniToggle').addEventListener('click', function () { miniDark = !miniDark; paintMini(); });
+
+      /* ---------- Modal 2: validator ---------- */
+      var vEmail = document.getElementById('vEmail');
+      var vEmailMsg = document.getElementById('vEmailMsg');
+      var vPass = document.getElementById('vPass');
+      var vBar = document.getElementById('vBar');
+      var vResult = document.getElementById('vResult');
+      var rules = [
+        { el: document.getElementById('r1'), test: function (p) { return p.length >= 8; } },
+        { el: document.getElementById('r2'), test: function (p) { return /[A-Z]/.test(p); } },
+        { el: document.getElementById('r3'), test: function (p) { return /[a-z]/.test(p); } },
+        { el: document.getElementById('r4'), test: function (p) { return /\d/.test(p); } },
+        { el: document.getElementById('r5'), test: function (p) { return /[^A-Za-z0-9]/.test(p); } }
+      ];
+      var colors = ['#ef4444', '#ef4444', '#f59e0b', '#eab308', '#22c55e', '#22c55e'];
+      function validate() {
+        var p = vPass.value, score = 0;
+        rules.forEach(function (r) {
+          var ok = r.test(p);
+          r.el.classList.toggle('pass', ok);
+          if (ok) score++;
+        });
+        vBar.style.width = (score / rules.length * 100) + '%';
+        vBar.style.background = colors[score];
+
+        var emailOk = emailRe.test(vEmail.value.trim());
+        if (vEmail.value === '') { vEmailMsg.textContent = ''; }
+        else if (emailOk) { vEmailMsg.textContent = '✓ Email looks good'; vEmailMsg.style.color = '#22c55e'; }
+        else { vEmailMsg.textContent = '✗ Enter a valid email address'; vEmailMsg.style.color = '#ef4444'; }
+
+        if (vEmail.value === '' && p === '') { vResult.className = 'alert d-none mb-0'; return; }
+        if (emailOk && score === rules.length) {
+          vResult.className = 'alert alert-success mb-0';
+          vResult.textContent = 'All checks passed. The form is ready to submit.';
+        } else {
+          vResult.className = 'alert alert-danger mb-0';
+          vResult.textContent = 'Please complete all requirements above.';
+        }
+      }
+      vEmail.addEventListener('input', validate);
+      vPass.addEventListener('input', validate);
+    })();
+  </script>
+</body>
+</html>
